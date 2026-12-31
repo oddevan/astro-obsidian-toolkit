@@ -4,7 +4,7 @@ import {
 	type MdastVisitorContext,
 } from 'satteri';
 import { slug } from 'github-slugger';
-import { type Link } from 'mdast';
+import type { Link } from 'mdast';
 
 export const obsidianFilter = obsidianFilterWithCallback((url) => url);
 
