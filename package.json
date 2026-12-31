@@ -1,6 +1,6 @@
 {
 	"name": "@oddevan/astro-obsidian-toolkit",
-	"version": "1.1.1",
+	"version": "1.1.2",
 	"description": "Tools for using an Obsidian vault as an Astro content collection",
 	"keywords": [
 		"astro",
