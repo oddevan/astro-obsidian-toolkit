@@ -54,6 +54,35 @@ const result = await markdownToHtml(md, {
 });
 ```
 
+### `obsidianFilterWithCallback(callbackFunction)` (version `1.1.0`)
+
+Allows a site to provide a callback function on an otherwise normal `obsidianFilter`. The function type is
+`obsidianFilterCallback`:
+
+```typescript
+export type obsidianFilterCallback = (
+	url: string,
+	node: Readonly<Link>,
+	context: MdastVisitorContext,
+) => string;
+```
+
+The callback function receives the original `node` and `context` for the link alongside the rewritten `url`. This
+provides an opportunity to add any necessary structure to the URL.
+
+For example, to handle a web host that automatically adds a trailing slash to every URL, you can apply this filter:
+
+```javascript
+import { obsidianFilterWithCallback } from '@oddevan/astro-obsidian-toolkit';
+import { markdownToHtml } from 'satteri';
+
+const md = `Some kind of [[Markdown]]`;
+const result = await markdownToHtml(md, {
+	mdastPlugins: [obsidianFilterWithCallback((url) => `../${url}/`)],
+	features: { wikilinks: true },
+});
+```
+
 ### `obsidianTitle`
 
 By default, the title of an Obsidian document is the filename. But having a `title` in the document's frontmatter is

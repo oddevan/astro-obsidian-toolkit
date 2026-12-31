@@ -1,6 +1,6 @@
 {
 	"name": "@oddevan/astro-obsidian-toolkit",
-	"version": "1.0.1",
+	"version": "1.1.0",
 	"description": "Tools for using an Obsidian vault as an Astro content collection",
 	"keywords": [
 		"astro",
@@ -40,11 +40,11 @@
 		"@types/node": "^26.6.5",
 		"prettier": "^3.9.10",
 		"typescript": "^7.0.2",
-		"vitest": "^5.0.5"
+		"vitest": "^5.0.5",
+		"mdast": "^2.3.2"
 	},
 	"dependencies": {
-		"github-slugger": "^2.0.0",
-		"satteri": "^0.10.5"
+		"github-slugger": "^2.0.0"
 	},
 	"peerDependencies": {
 		"astro": "^7.4.0",
